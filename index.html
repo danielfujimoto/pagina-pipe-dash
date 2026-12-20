@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      PERSONALIZAR: tudo o que muda nesta página está marcado com PERSONALIZAR.
+      Textos aqui no index.html (e no obrigado.html); cores em pagina/marca.css.
+      Não mude os campos do formulário (id e name), o campo escondido nem o script.
+    -->
+    <!-- PERSONALIZAR: o título da aba e a descrição que aparece no Google e no WhatsApp. -->
+    <title>Sua Empresa · Fale com a gente</title>
+    <meta name="description" content="Conte o que você procura e a gente te chama no WhatsApp." />
+    <meta property="og:title" content="Sua Empresa" />
+    <meta property="og:description" content="Conte o que você procura e a gente te chama no WhatsApp." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/pagina/marca.css" />
+    <link rel="stylesheet" href="/pagina/pagina.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <!-- PERSONALIZAR: o nome do negócio (e as iniciais no quadrado). -->
+      <span class="logo"><span class="logo-mark" aria-hidden="true">SE</span>Sua Empresa</span>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <!-- PERSONALIZAR: a etiqueta, a promessa (h1), a frase de apoio e os três motivos. Textos curtos. -->
+        <p class="eyebrow">Atendimento pelo WhatsApp</p>
+        <h1>Uma frase clara sobre o que você resolve para o seu cliente</h1>
+        <p class="lead">Conte em poucas palavras o que você procura. A gente te chama no WhatsApp e te ajuda a escolher.</p>
+        <ul class="benefits">
+          <li>Primeiro motivo concreto para falar com você</li>
+          <li>Segundo motivo concreto</li>
+          <li>Terceiro motivo concreto</li>
+        </ul>
+      </section>
+
+      <form class="form" id="captura" novalidate>
+        <!-- PERSONALIZAR: o título do formulário. -->
+        <h2>Fale com a gente</h2>
+        <div class="field">
+          <label for="nome">Seu nome</label>
+          <input id="nome" name="nome" autocomplete="name" required maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="whatsapp">Seu WhatsApp, com DDD</label>
+          <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 98765-4321" required />
+        </div>
+        <div class="field">
+          <label for="procura">O que você procura? <span class="optional">(opcional)</span></label>
+          <textarea id="procura" name="procura" rows="3" maxlength="1000" placeholder="Ex.: quero um orçamento para…"></textarea>
+        </div>
+        <!-- Só robôs preenchem este campo. Não remova. -->
+        <div class="hp" aria-hidden="true">
+          <label for="empresa_site">Site da empresa</label>
+          <input id="empresa_site" name="empresa_site" tabindex="-1" autocomplete="off" />
+        </div>
+        <p class="error" id="erro" role="alert" hidden></p>
+        <!-- PERSONALIZAR: o texto do botão. -->
+        <button type="submit" class="cta">Quero ser atendido</button>
+        <p class="fine">Usamos seu contato só para falar com você.</p>
+      </form>
+    </main>
+
+    <footer class="foot">
+      <!-- PERSONALIZAR: o nome do negócio no rodapé. -->
+      <span>© Sua Empresa</span>
+    </footer>
+    <script type="module" src="/pagina/captura.ts"></script>
+  </body>
+</html>

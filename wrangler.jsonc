@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Works as is on your computer (npm run local). To go online, scripts/provision.mjs
+  // fills this file in (the Worker name, your Cloudflare account, the database):
+  // run it again rather than editing by hand.
+  "name": "pagina-pipe-dash",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-10-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  // The pages (index.html, obrigado.html, painel.html) are static assets; the
+  // Worker answers the form, the login and the panel's API.
+  "assets": {
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*", "/auth/*"]
+  },
+  // Once a day: clears old login failures and rate-limit rows.
+  "triggers": { "crons": ["17 7 * * *"] },
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pagina-pipe-dash",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "db/migrations"
+    }
+  ]
+}

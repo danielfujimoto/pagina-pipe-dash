@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run doctor)",
+      "Bash(npm test)",
+      "Bash(npm run check)",
+      "Bash(npm install)",
+      "Bash(npx wrangler whoami)",
+      "Bash(git status)",
+      "Bash(git remote -v)",
+      "Bash(gh auth status)"
+    ],
+    "deny": [
+      "Read(./segredos.env)",
+      "Read(./.dev.vars)",
+      "Bash(cat segredos.env:*)",
+      "Bash(cat .dev.vars:*)"
+    ]
+  }
+}

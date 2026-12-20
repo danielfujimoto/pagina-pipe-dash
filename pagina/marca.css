@@ -1,0 +1,10 @@
+/*
+ * PERSONALIZAR: as cores da sua marca, num lugar só. A página e o obrigado usam estas quatro.
+ * Use o código da cor (hex), por exemplo #00788e. O resto da página se ajusta sozinho.
+ */
+:root {
+  --cor-marca: #00788e;        /* botão, ícones e destaques */
+  --cor-marca-escura: #005d6e; /* o botão quando o mouse passa por cima */
+  --cor-fundo: #ffffff;        /* fundo da página */
+  --cor-texto: #15191b;        /* títulos e textos */
+}

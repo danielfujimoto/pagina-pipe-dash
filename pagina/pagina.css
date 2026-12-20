@@ -1,0 +1,95 @@
+/*
+ * The capture and thank-you pages. Colors come from marca.css (PERSONALIZAR there);
+ * everything else here adapts to them.
+ */
+:root {
+  --muted: color-mix(in srgb, var(--cor-texto) 62%, var(--cor-fundo));
+  --line: color-mix(in srgb, var(--cor-texto) 11%, var(--cor-fundo));
+  --field: color-mix(in srgb, var(--cor-texto) 20%, var(--cor-fundo));
+  --soft: color-mix(in srgb, var(--cor-marca) 8%, var(--cor-fundo));
+  --radius: 14px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--cor-marca); outline-offset: 2px; }
+
+.topbar { width: 100%; max-width: 1120px; margin: 0 auto; padding: 22px 24px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -0.015em; color: var(--cor-texto); text-decoration: none; }
+.logo-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--cor-marca); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+
+.page {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 64px;
+  align-items: center;
+}
+.hero { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.eyebrow { align-self: flex-start; padding: 5px 12px; border-radius: 999px; background: var(--soft); color: var(--cor-marca-escura); font-size: 13.5px; font-weight: 600; }
+h1 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 700; overflow-wrap: anywhere; }
+.lead { font-size: 18.5px; color: var(--muted); max-width: 34em; }
+.benefits { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.benefits li { position: relative; padding-left: 34px; font-weight: 500; }
+.benefits li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cor-marca) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+.form { display: flex; flex-direction: column; gap: 16px; padding: 30px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 40px -18px rgba(15, 23, 42, 0.16); min-width: 0; }
+.form h2 { font-size: 21px; letter-spacing: -0.02em; font-weight: 600; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+label { font-size: 14px; font-weight: 500; }
+.optional { color: var(--muted); font-weight: 400; }
+input, textarea { width: 100%; padding: 0 14px; border: 1px solid var(--field); border-radius: 11px; font: inherit; color: inherit; background: #fff; transition: border-color 0.15s, box-shadow 0.15s; }
+input { min-height: 50px; }
+textarea { padding: 12px 14px; min-height: 92px; resize: vertical; }
+input:focus, textarea:focus { outline: none; border-color: var(--cor-marca); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-marca) 18%, transparent); }
+::placeholder { color: color-mix(in srgb, var(--cor-texto) 38%, var(--cor-fundo)); }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.error { color: #b91c1c; font-size: 14px; }
+.fine { font-size: 13px; color: var(--muted); text-align: center; }
+
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px; border: 0; border-radius: 12px; background: var(--cor-marca); color: #fff; font: inherit; font-size: 17px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background 0.15s, transform 0.15s; }
+.cta:hover { background: var(--cor-marca-escura); }
+.cta:active { transform: translateY(1px); }
+.cta:disabled { opacity: 0.6; cursor: progress; }
+
+.page.thanks { max-width: 620px; grid-template-columns: 1fr; text-align: center; padding-top: 10vh; }
+.thanks .hero { align-items: center; }
+.done { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--soft); color: var(--cor-marca); }
+.thanks h1 { font-size: clamp(30px, 4vw, 42px); }
+.back { margin-top: 8px; color: var(--cor-marca-escura); font-weight: 500; }
+
+.foot { width: 100%; max-width: 1120px; margin: 0 auto; padding: 20px 24px 28px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+
+@media (max-width: 860px) {
+  .topbar { padding: 16px; }
+  .page { grid-template-columns: 1fr; gap: 28px; padding: 12px 16px 48px; }
+  .lead { font-size: 17px; }
+  .form { padding: 22px 18px; }
+  .foot { padding: 18px 16px 24px; }
+}
