@@ -1,11 +1,11 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  // Works as is on your computer (npm run local). To go online, scripts/provision.mjs
-  // fills this file in (the Worker name, your Cloudflare account, the database):
-  // run it again rather than editing by hand.
+  // Written by scripts/provision.mjs. Run it again rather than editing by hand.
   "name": "pagina-pipe-dash",
+  "account_id": "358779041c31d2fd0a8b9586f52581b3",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-10-20",
+  // The free *.workers.dev address. A domain of your own: docs/dominio.md.
   "workers_dev": true,
   "preview_urls": false,
   // The pages (index.html, obrigado.html, painel.html) are static assets; the
@@ -22,7 +22,7 @@
     {
       "binding": "DB",
       "database_name": "pagina-pipe-dash",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "062251f5-6777-47af-b840-83dc035f0a8e",
       "migrations_dir": "db/migrations"
     }
   ]
